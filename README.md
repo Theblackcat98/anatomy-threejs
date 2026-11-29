@@ -153,6 +153,20 @@ Every output bundle in `figures/<slug>/dist/<slug>.html` is self-contained and c
 - **Direct 3D Interaction & Controls**: Grab and drag the **swashplate assembly**, **2-axis cyclic gimbal stick**, or **collective quadrant lever** directly in the viewport (or tune `COLL`, `PITCH`, `ROLL`, and `RPM` sliders) while watching the **semi-circular Blade 1 pitch protractor needle** and all three airfoils feather smoothly—even paused at `0 rpm`. Includes a 4:1 cutaway bevel gearbox, three 120° CCPM servo pushrods, routed Bowden conduits, anti-rotation scissors, pitch links, and a coning-tracked GLSL swept rotor-disc blur shader.
 - **Verification**: Passes Stage 1 model test (`11 anchors`), Tier-1 3D audit (`119 parts · 3 tubes · 32 joints · 5 poses · 0 problems`), `inspect.mjs --ortho` / `--joints`, `drive.mjs` (`8 poses`, no `hero-exploded.png`, `scrolls sideways: no`), and headless CDP pointer-drag verification on `swash.assembly`.
 
+### More figures
+
+Nine more figures are built and live under `figures/`; each has its own `PLAN.md` and a built page in `dist/`.
+
+- [`bambu-p1s`](figures/bambu-p1s/): Bambu Lab P1S CoreXY 3D printer
+- [`dct-7speed`](figures/dct-7speed/): 7-speed dual-clutch transmission
+- [`flat-six-boxer`](figures/flat-six-boxer/): twin-turbo flat-six boxer engine
+- [`lens-50mm-f14`](figures/lens-50mm-f14/): 50mm f/1.4 double-Gauss prime lens
+- [`m64-twin-turbo`](figures/m64-twin-turbo/): Porsche M64/60 twin-turbo flat-six boxer engine
+- [`porsche-m64-boxer`](figures/porsche-m64-boxer/): Porsche M64/60 twin-turbo boxer engine
+- [`rs25-engine`](figures/rs25-engine/): Shuttle RS-25 main engine
+- [`yacht-winch-rigging`](figures/yacht-winch-rigging/): sailing yacht 2-speed winch and masthead rigging
+- [`zoom-lens-24-70`](figures/zoom-lens-24-70/): 24-70mm f/2.8 parfocal zoom lens
+
 ### Verification Outputs (`inspect.mjs` & `drive.mjs`)
 
 Every figure is verified with headless Chrome CDP across orthographic elevations (`--ortho`), zoomed joint reticle crops (`--joints`), and an 8-state interactive drive sheet (`drive.mjs`):
@@ -211,7 +225,11 @@ anatomy-threejs/
 │   ├── chrome-port.mjs           # Headless Chrome launcher, WebSocket CDP & PNG grid stitcher
 │   ├── inspect.mjs               # 2x2 Orthographic Quad (--ortho), isolate & 3x Joint Crops (--joints)
 │   └── drive.mjs                 # Hero stills, 8-state drive sheet & 390px mobile layout check
-└── figures/
+├── docs/
+│   ├── proposal.md               # Proposal for replicating the `anatomy` workflow with Three.js
+│   └── legacy/                   # example-wankel_engine.html: early single-file Wankel prototype (Three.js from a CDN)
+└── figures/                      # One folder per figure (11 so far; see Included Reference Figures)
     ├── wankel-engine/            # Enclosed cutaway reference with axial explode & RPM control
-    └── helicopter-swashplate/    # Open articulated linkage reference with direct 3D dragging
+    ├── helicopter-swashplate/    # Open articulated linkage reference with direct 3D dragging
+    └── ...                       # nine more, listed under "More figures"
 ```
